@@ -54,7 +54,8 @@ import tirada from '../assets/photos/tirada.jpg';
       var(--ink-2);
   }
   .promo__head { display: grid; gap: 2rem; align-items: end; }
-  .promo__title { margin-top: 1.2rem; font-size: clamp(3.2rem, 12vw, 9.5rem); }
+  .promo__head > div:first-child { position: relative; z-index: 2; }
+  .promo__title { text-shadow: 0 4px 30px rgb(0 0 0 / .5); margin-top: 1.2rem; font-size: clamp(3.2rem, 12vw, 9.5rem); }
   .promo__title .serif { color: var(--gold); font-size: .62em; line-height: 1.15; }
   .promo__img {
     width: min(62%, 22rem);

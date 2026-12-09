@@ -16,15 +16,17 @@ Sources: `Brief de Marca_ Skål.pdf` (14 p.) and `Plantillas Skål (1).png` (gol
 
 ## Tasks
 
-- T1 S1 scaffold Astro + repo — inline
-- T2 S4,S8 assets: traced logo SVG, graded photos, fonts — inline
-- T3 S2-S7 sections + design system + animations — inline
-- T4 S6 SEO (JSON-LD BarOrPub, OG, sitemap), perf check — inline
-- T5 S1 GitHub repo, Pages deploy via Actions — inline
-- T6 visual QA iterations (mobile + desktop screenshots) — inline
+- [x] T1 S1 scaffold Astro + repo — inline — f128cf1
+- [x] T2 S4,S8 assets: traced logo SVG, graded photos, fonts — inline — f128cf1
+- [x] T3 S2-S7 sections + design system + animations — inline — f128cf1
+- [x] T4 S6 SEO (JSON-LD BarOrPub, OG, sitemap), perf check — inline — QA commit
+- [x] T5 S1 GitHub repo, Pages deploy via Actions — inline — f128cf1 (run OK)
+- [x] T6 visual QA iterations (mobile + desktop screenshots) — inline — QA commit
 
 ## Log
 
 - L1 (user, verbatim): "vamos a crear un nuevo proyecto q se llama skol web crea una carpeta y un repo y despues pushealo y desplegalo […] Diseñar y desarrollar una web para SKÅL Craft Beer, un bar gastronómico ubicado en una casona de Las Lomitas, Lomas de Zamora, fundado en 2016. […] creala y iterala hasta q este temrinada"
 - L2 user decisions: deploy GitHub Pages; repo private.
 - L3 public data (Facebook/Google listings): tel/WhatsApp +54 9 11 5455-0596, IG @sklcraftbeer, hours Lu-Mi & Do 17:30–01:30, Ju 17:30–02:30, Vi-Sá 17:30–03:30; coords -34.765995,-58.401846. No real photos or menu provided: stock photos (Unsplash License) and indicative menu are placeholders to replace.
+- L4 GitHub free plan rejects Pages on private repos (422); user chose: public repo + Pages, ran `gh auth refresh -s workflow`.
+- L5 QA: Lighthouse (local preview, mobile) perf 91 / a11y 100 / best-practices 100 / SEO 100; functional check of WhatsApp form, tabs, menu, open status OK; no horizontal overflow at 390/1440.

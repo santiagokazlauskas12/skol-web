@@ -10,6 +10,6 @@ export default defineConfig({
   base: BASE,
   trailingSlash: 'ignore',
   integrations: [sitemap()],
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
   image: { responsiveStyles: false },
 });
