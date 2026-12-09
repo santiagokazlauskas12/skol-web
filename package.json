@@ -1,0 +1,24 @@
+{
+  "name": "skol-web",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "assets": "node scripts/prepare-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "potrace": "^2.1.8",
+    "sharp": "^0.35.6"
+  }
+}

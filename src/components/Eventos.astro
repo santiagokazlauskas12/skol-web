@@ -1,0 +1,115 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { waEvento } from '../data/site';
+import fiesta from '../assets/photos/fiesta.jpg';
+import flash from '../assets/photos/brindis-flash.jpg';
+
+const occasions = ['Cumpleaños', 'Despedidas', 'After de empresa', 'Reencuentros', 'Previas', 'Día del amigo', 'Aniversarios'];
+const steps = [
+  { n: '01', t: 'Escribinos', d: 'Por WhatsApp, con la fecha y cuántos son. Te respondemos rápido.' },
+  { n: '02', t: 'Armamos la mesa', d: 'Mesa larga en el salón o en el patio, según el grupo y el clima.' },
+  { n: '03', t: 'Brindamos', d: 'Vos traé a los amigos. Del resto nos encargamos nosotros.' },
+];
+---
+<section class="ev" id="eventos" aria-labelledby="ev-title">
+  <div class="wrap ev__grid">
+    <div class="ev__head reveal">
+      <p class="kicker">05 — Cumpleaños y eventos</p>
+      <h2 id="ev-title" class="display ev__title">
+        <span class="line-mask"><span>¿Cumple?</span></span>
+        <span class="line-mask"><span class="serif" style="--d:.1s">Lo festejamos</span></span>
+        <span class="line-mask"><span style="--d:.18s">en la Casona.</span></span>
+      </h2>
+      <p class="ev__lead">
+        El bar donde la gente vive sus momentos importantes. Cumpleaños, despedidas,
+        el after de la oficina o ese reencuentro que venían postergando: siempre hay un motivo para brindar.
+      </p>
+      <ul class="ev__occ" aria-label="Ocasiones">
+        {occasions.map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+
+    <div class="ev__photos">
+      <figure class="photo ev__f1 reveal">
+        <Picture src={fiesta} alt="Grupo de amigos festejando de noche" formats={['avif', 'webp']} widths={[480, 860]} sizes="(min-width: 1024px) 34vw, 86vw" quality={58} loading="lazy" />
+      </figure>
+      <figure class="polaroid ev__f2 reveal" style="--d:.15s">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="photo">
+          <Picture src={flash} alt="Amigas brindando con pintas de cerveza" formats={['avif', 'webp']} widths={[320, 560]} sizes="(min-width: 1024px) 18vw, 46vw" quality={58} loading="lazy" />
+        </div>
+        <figcaption><span>Cumple de Juli</span><span>’25</span></figcaption>
+      </figure>
+    </div>
+
+    <ol class="ev__steps">
+      {steps.map((s, i) => (
+        <li class="reveal" style={`--d:${i * 0.08}s`}>
+          <span class="display ev__n">{s.n}</span>
+          <h3 class="display">{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="ev__cta reveal">
+      <a class="btn btn--ink" href={waEvento} target="_blank" rel="noopener" data-track="evento-wa">
+        <Icon name="whatsapp" /> Quiero festejar en Skål
+      </a>
+      <p class="mono">Grupos grandes: avisanos con anticipación.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ev {
+    position: relative;
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgb(255 180 100 / .18), transparent 60%),
+      radial-gradient(60% 60% at 0% 100%, rgb(21 16 11 / .35), transparent 70%),
+      var(--rust);
+    color: var(--cream);
+    overflow: hidden;
+  }
+  .ev .kicker { color: var(--cream); }
+  .ev__grid { display: grid; gap: 3rem; }
+  .ev__title { margin-top: 1.2rem; font-size: clamp(3.3rem, 13vw, 9.5rem); }
+  .ev__title .serif { color: var(--ink); font-size: .74em; line-height: 1.1; }
+  .ev__lead { margin-top: 1.6rem; max-width: 34rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); }
+  .ev__occ { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .ev__occ li {
+    padding: .45rem .9rem;
+    border: 1.5px solid rgb(241 229 203 / .6);
+    border-radius: 999px;
+    font-weight: 600;
+    font-variation-settings: 'wdth' 82;
+    font-size: .92rem;
+    transition: background .3s, color .3s;
+  }
+  .ev__occ li:hover { background: var(--cream); color: var(--rust); }
+
+  .ev__photos { position: relative; min-height: 26rem; }
+  .ev__f1 { width: 86%; aspect-ratio: 4 / 3; box-shadow: 0 40px 70px -30px rgb(0 0 0 / .7); }
+  .ev__f2 { position: absolute; right: 0; bottom: 0; width: 48%; rotate: 5deg; }
+  .ev__f2 .photo { aspect-ratio: 4 / 5; }
+
+  .ev__steps { display: grid; gap: 1.5rem; counter-reset: s; }
+  .ev__steps li { padding-top: 1.2rem; border-top: 2px solid var(--ink); }
+  .ev__n { font-size: 1rem; color: var(--ink); }
+  .ev__steps h3 { font-size: clamp(2rem, 5vw, 2.8rem); margin-block: .3rem .4rem; }
+  .ev__steps p { margin: 0; max-width: 28ch; }
+
+  .ev__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .ev__cta .mono { margin: 0; font-size: .68rem; }
+
+  @media (min-width: 768px) {
+    .ev__steps { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  }
+  @media (min-width: 1024px) {
+    .ev__grid { grid-template-columns: 6fr 5fr; column-gap: 5rem; row-gap: 5rem; }
+    .ev__photos { min-height: 0; margin-top: 4rem; }
+    .ev__steps, .ev__cta { grid-column: 1 / -1; }
+  }
+</style>

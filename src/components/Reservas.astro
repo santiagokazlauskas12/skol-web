@@ -1,0 +1,198 @@
+---
+import Icon from './Icon.astro';
+import { site, waReserva } from '../data/site';
+
+const times = ['17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30', '00:00'];
+const reasons = ['Juntada', 'Cita', 'Cumple', 'After office', 'Otro'];
+---
+<section class="res" id="reservas" aria-labelledby="res-title">
+  <div class="wrap res__grid">
+    <div class="res__head reveal">
+      <p class="kicker">06 — Reservas</p>
+      <h2 id="res-title" class="display res__title">
+        <span class="line-mask"><span>La mesa</span></span>
+        <span class="line-mask"><span class="serif" style="--d:.1s">ya está</span></span>
+        <span class="line-mask"><span style="--d:.18s">lista.</span></span>
+      </h2>
+      <p class="res__lead">
+        Completá los datos y te abrimos WhatsApp con el mensaje armado.
+        Lo mandás y listo: te confirmamos por ahí.
+      </p>
+      <p class="res__alt">
+        ¿Preferís escribir vos? <a class="link-u" href={waReserva} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a>
+      </p>
+    </div>
+
+    <form class="ticket reveal" style="--d:.1s" data-reserva novalidate>
+      <div class="ticket__top">
+        <span class="mono">Comanda Nº <span data-ticket-n>0460</span></span>
+        <span class="mono">Skål · Las Lomitas</span>
+      </div>
+
+      <label class="f">
+        <span class="f__l mono">Nombre</span>
+        <input name="nombre" autocomplete="given-name" required placeholder="¿A nombre de quién?" />
+      </label>
+
+      <div class="f__row">
+        <label class="f">
+          <span class="f__l mono">Día</span>
+          <input type="date" name="dia" required data-date />
+        </label>
+        <label class="f">
+          <span class="f__l mono">Hora</span>
+          <select name="hora">
+            {times.map((t) => <option selected={t === '21:00'}>{t}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div class="f">
+        <span class="f__l mono" id="pp-l">Personas</span>
+        <div class="stepper" role="group" aria-labelledby="pp-l">
+          <button type="button" data-step="-1" aria-label="Una persona menos">−</button>
+          <input name="personas" type="number" inputmode="numeric" min="1" max="60" value="4" aria-labelledby="pp-l" />
+          <button type="button" data-step="1" aria-label="Una persona más">+</button>
+        </div>
+      </div>
+
+      <fieldset class="f">
+        <legend class="f__l mono">Motivo</legend>
+        <div class="chips">
+          {reasons.map((r, i) => (
+            <label class="chip">
+              <input type="radio" name="motivo" value={r} checked={i === 0} />
+              <span>{r}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label class="f">
+        <span class="f__l mono">Algo más (opcional)</span>
+        <textarea name="nota" rows="2" placeholder="Patio, silla para bebé, torta…"></textarea>
+      </label>
+
+      <p class="ticket__err mono" role="alert" data-err></p>
+
+      <button class="btn ticket__send" type="submit" data-track="reserva-form">
+        <Icon name="whatsapp" /> Enviar por WhatsApp
+      </button>
+      <div class="ticket__perf" aria-hidden="true"></div>
+      <p class="ticket__note mono">Te confirmamos la mesa por WhatsApp · Sujeto a disponibilidad</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .res {
+    position: relative;
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background:
+      radial-gradient(50% 60% at 0% 50%, rgb(198 166 107 / .12), transparent 70%),
+      var(--ink);
+  }
+  .res__grid { display: grid; gap: 3rem; align-items: center; }
+  .res__title { margin-top: 1.2rem; font-size: clamp(3.6rem, 15vw, 10.5rem); }
+  .res__title .serif { color: var(--gold); font-size: .7em; line-height: 1.1; }
+  .res__lead { margin-top: 1.6rem; max-width: 30rem; color: var(--cream-2); font-size: 1.1rem; }
+  .res__alt { color: var(--muted); }
+  .res__alt a { color: var(--gold); }
+
+  .ticket {
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+    padding: 1.6rem 1.25rem 1.4rem;
+    background: var(--cream);
+    color: var(--ink);
+    box-shadow: 0 50px 80px -40px rgb(0 0 0 / .9);
+    rotate: -1deg;
+    /* torn edges */
+    --tooth: 10px;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+      conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
+  }
+  .ticket__top {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: .9rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .ticket__top .mono { font-size: .62rem; }
+  .f { display: grid; gap: .35rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .f__l { font-size: .62rem; color: #6a5a45; padding: 0; }
+  .f__row { display: grid; grid-template-columns: 1.3fr 1fr; gap: .9rem; }
+  .f input, .f select, .f textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: .6rem .1rem;
+    border: 0;
+    border-bottom: 1.5px dashed rgb(21 16 11 / .45);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 600 1.15rem/1.3 var(--f-body);
+    font-variation-settings: 'wdth' 85;
+    color-scheme: light;
+    transition: border-color .3s;
+  }
+  .f textarea { resize: vertical; min-height: 2.8rem; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-bottom: 1.5px solid var(--rust); }
+  .f input::placeholder, .f textarea::placeholder { color: #8f7e66; font-weight: 400; }
+  .f [aria-invalid='true'] { border-bottom-color: var(--rust); background: rgb(181 82 31 / .07); }
+
+  .stepper { display: flex; align-items: center; gap: .5rem; }
+  .stepper button {
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, color .2s, scale .2s;
+  }
+  .stepper button:hover { background: var(--ink); color: var(--cream); }
+  .stepper button:active { scale: .92; }
+  .stepper input {
+    text-align: center;
+    font-family: var(--f-display) !important;
+    font-size: 2rem !important;
+    border-bottom: 0 !important;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .25rem; }
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span {
+    display: inline-block;
+    padding: .5rem .85rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 600;
+    font-variation-settings: 'wdth' 82;
+    font-size: .92rem;
+    transition: background .2s, color .2s;
+  }
+  .chip input:checked + span { background: var(--ink); color: var(--gold); }
+  .chip input:focus-visible + span { outline: 2px solid var(--rust); outline-offset: 2px; }
+
+  .ticket__err { min-height: 1em; margin: 0; color: var(--rust); font-size: .68rem; }
+  .ticket__send { width: 100%; --bg: var(--forest); --fg: var(--cream); }
+  .ticket__send::after { background: var(--ink); }
+  .ticket__perf { border-top: 2px dashed rgb(21 16 11 / .35); margin-inline: -1.25rem; }
+  .ticket__note { margin: 0; text-align: center; font-size: .58rem; color: #6a5a45; }
+
+  @media (min-width: 1024px) {
+    .res__grid { grid-template-columns: 1fr minmax(24rem, 30rem); gap: 6rem; }
+    .ticket { padding: 2rem 2rem 1.6rem; }
+    .ticket__perf { margin-inline: -2rem; }
+  }
+</style>

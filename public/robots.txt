@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://santiagokazlauskas12.github.io/skol-web/sitemap-index.xml

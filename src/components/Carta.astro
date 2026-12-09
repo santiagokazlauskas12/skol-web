@@ -1,0 +1,197 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { menu, waCarta } from '../data/site';
+import papas from '../assets/photos/mesa-comida.jpg';
+import burger from '../assets/photos/burger.jpg';
+import pizza from '../assets/photos/pizza.jpg';
+import flight from '../assets/photos/flight.jpg';
+import trago from '../assets/photos/trago.jpg';
+
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  compartir: { src: papas, alt: 'Mesa con platos para compartir y cervezas brindando' },
+  burgers: { src: burger, alt: 'Hamburguesa doble con cheddar y papas fritas' },
+  pizzas: { src: pizza, alt: 'Porción de pizza con muzzarella estirándose' },
+  birras: { src: flight, alt: 'Degustación de cinco estilos de cerveza artesanal' },
+  tragos: { src: trago, alt: 'Trago servido en vaso corto sobre la barra' },
+};
+---
+<section class="carta" id="carta" aria-labelledby="carta-title">
+  <div class="wrap">
+    <header class="carta__head">
+      <div class="reveal">
+        <p class="kicker">03 — La carta</p>
+        <h2 id="carta-title" class="display carta__title">
+          <span class="line-mask"><span>Para la mesa</span></span>
+          <span class="line-mask"><span class="serif" style="--d:.1s">del medio.</span></span>
+        </h2>
+      </div>
+      <p class="carta__intro reveal" style="--d:.1s">
+        Platos abundantes, de esos que llegan a la mesa y te hacen pensar:
+        <em>¿esto es una cervecería o un bodegón?</em> Cerveza tirada como corresponde y
+        copones de fernet que no pasan desapercibidos.
+      </p>
+    </header>
+
+    <div class="carta__tabs reveal" role="tablist" aria-label="Secciones de la carta" data-tabs>
+      {menu.map((s, i) => (
+        <button
+          role="tab"
+          id={`tab-${s.id}`}
+          aria-controls={`panel-${s.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          class="carta__tab"
+        >
+          <span class="mono">0{i + 1}</span>{s.title}
+        </button>
+      ))}
+    </div>
+
+    <div class="carta__panels" data-panels>
+      {menu.map((s, i) => (
+        <div class="carta__panel" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} data-active={i === 0 ? '' : undefined}>
+          <div class="carta__list">
+            <h3 class="display carta__h">{s.title} <span class="serif">{s.kicker}</span></h3>
+            <ul>
+              {s.items.map((it) => (
+                <li class="carta__item">
+                  <div class="carta__row">
+                    <span class="carta__name">{it.name}</span>
+                    <span class="carta__dots" aria-hidden="true"></span>
+                    {it.tag ? <span class="carta__tag mono">{it.tag}</span> : <span class="carta__star" aria-hidden="true">✦</span>}
+                  </div>
+                  {it.desc && <p class="carta__desc">{it.desc}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <figure class="carta__photo photo">
+            <Picture src={photos[s.id].src} alt={photos[s.id].alt} formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 38vw, 92vw" quality={60} loading="lazy" />
+          </figure>
+        </div>
+      ))}
+    </div>
+
+    <div class="carta__foot reveal">
+      <p class="mono">Infaltables: Rabas · Hamburguesas · Pizzas — Opciones veggie y sin alcohol.</p>
+      <a class="btn btn--ink" href={waCarta} target="_blank" rel="noopener" data-track="carta-wa">
+        <Icon name="whatsapp" /> Pedí la carta con precios
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carta {
+    position: relative;
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgb(181 82 31 / .1), transparent 70%),
+      radial-gradient(70% 50% at 0% 100%, rgb(29 52 38 / .1), transparent 70%),
+      var(--cream);
+    color: var(--ink);
+  }
+  .carta::before {
+    /* paper fibres */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+  .carta .wrap { position: relative; }
+  .carta .kicker { color: var(--rust); }
+  .carta__head { display: grid; gap: 1.8rem; }
+  .carta__title { margin-top: 1.2rem; font-size: clamp(3.4rem, 13vw, 10rem); }
+  .carta__title .serif { color: var(--rust); font-size: .8em; line-height: 1.1; }
+  .carta__intro { max-width: 34rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); color: #3b3126; }
+  .carta__intro em { font-family: var(--f-serif); font-size: 1.1em; color: var(--ink); }
+
+  .carta__tabs {
+    display: flex;
+    gap: .5rem;
+    margin: clamp(2.5rem, 6vw, 4.5rem) calc(var(--pad) * -1) 0;
+    padding: 0 var(--pad) .5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 2px solid var(--ink);
+  }
+  .carta__tabs::-webkit-scrollbar { display: none; }
+  .carta__tab {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .7rem 1.1rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: var(--f-display);
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background .3s, color .3s;
+  }
+  .carta__tab .mono { font-size: .62rem; color: var(--rust); transition: color .3s; }
+  .carta__tab:hover { background: rgb(21 16 11 / .08); }
+  .carta__tab[aria-selected='true'] { background: var(--ink); color: var(--gold); }
+  .carta__tab[aria-selected='true'] .mono { color: var(--cream-2); }
+
+  .carta__panels { margin-top: 2.5rem; }
+  .carta__panel { display: grid; gap: 2rem; }
+  :global(.js) .carta__panel:not([data-active]) { display: none; }
+  :global(.js) .carta__panel[data-active] { animation: panelIn .7s var(--ease-out); }
+  @keyframes panelIn { from { opacity: 0; translate: 0 1rem; } }
+  .carta__panel + .carta__panel { margin-top: 4rem; }
+  :global(.js) .carta__panel + .carta__panel { margin-top: 0; }
+
+  .carta__h { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 1.2rem; }
+  .carta__h .serif { display: block; font-size: .45em; color: var(--rust); margin-top: .3rem; }
+  :global(.js) .carta__h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .carta__item { padding-block: 1rem; border-bottom: 1px solid rgb(21 16 11 / .14); }
+  .carta__row { display: flex; align-items: baseline; gap: .6rem; }
+  .carta__name {
+    font-weight: 800;
+    font-variation-settings: 'wdth' 78;
+    font-size: clamp(1.2rem, 1rem + .9vw, 1.6rem);
+    text-transform: uppercase;
+    letter-spacing: .01em;
+  }
+  .carta__dots { flex: 1; border-bottom: 2px dotted rgb(21 16 11 / .35); translate: 0 -.3em; min-width: 1rem; }
+  .carta__tag {
+    flex: none;
+    padding: .3rem .55rem .25rem;
+    border: 1.5px solid var(--rust);
+    color: var(--rust);
+    font-size: .6rem;
+    rotate: -3deg;
+  }
+  .carta__star { color: var(--rust); font-size: .8rem; }
+  .carta__desc { margin: .3rem 0 0; color: #4a3e31; font-size: .98rem; }
+
+  .carta__photo { aspect-ratio: 4 / 5; border-radius: 2px; box-shadow: 0 30px 60px -30px rgb(21 16 11 / .6); }
+
+  .carta__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--ink);
+  }
+  .carta__foot .mono { margin: 0; font-size: .7rem; color: #4a3e31; max-width: 40ch; line-height: 1.7; }
+
+  @media (min-width: 1024px) {
+    .carta__head { grid-template-columns: 1.2fr 1fr; align-items: end; }
+    .carta__panel { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: start; }
+    .carta__photo { position: sticky; top: 6rem; rotate: 2deg; }
+    .carta__tabs { margin-inline: 0; padding-inline: 0; }
+  }
+</style>

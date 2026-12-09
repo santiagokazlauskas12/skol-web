@@ -1,0 +1,43 @@
+---
+interface Props { items: string[]; tone?: 'rust' | 'gold' | 'forest'; tilt?: number; speed?: number; reverse?: boolean }
+const { items, tone = 'rust', tilt = -2, speed = 38, reverse = false } = Astro.props;
+const track = (hidden: boolean) => (
+  { items, hidden }
+);
+---
+<div class={`mq mq--${tone}`} style={`--tilt:${tilt}deg;--speed:${speed}s`} data-reverse={reverse ? '' : undefined}>
+  <div class="marquee">
+    {[false, true].map((hidden) => (
+      <ul class="marquee__track" aria-hidden={hidden ? 'true' : undefined}>
+        {track(hidden).items.map((t) => (
+          <li class="display">{t}<span class="mq__star" aria-hidden="true">✦</span></li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>
+
+<style>
+  .mq {
+    position: relative;
+    z-index: 3;
+    rotate: var(--tilt);
+    margin-block: -1.2rem;
+    padding-block: .9rem .75rem;
+    width: 110%;
+    margin-left: -5%;
+    box-shadow: 0 20px 40px -20px rgb(0 0 0 / .6);
+  }
+  .mq--rust { background: var(--rust); color: var(--cream); }
+  .mq--gold { background: var(--gold); color: var(--ink); }
+  .mq--forest { background: var(--forest); color: var(--gold); }
+  .mq li {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    font-size: clamp(1.7rem, 5vw, 3rem);
+    white-space: nowrap;
+  }
+  .mq__star { font-size: .55em; opacity: .8; }
+  [data-reverse] :global(.marquee__track) { animation-direction: reverse; }
+</style>

@@ -1,0 +1,179 @@
+---
+import { Picture } from 'astro:assets';
+import brindis from '../assets/photos/hero-brindis.jpg';
+import amigos from '../assets/photos/amigos-noche.jpg';
+import jarras from '../assets/photos/jarras.jpg';
+
+const quotes = [
+  'Acá tuvimos nuestra primera cita.',
+  'Acá festejamos el cumple de Juli.',
+  'Acá hacemos el after del laburo.',
+  'Acá nos reencontramos después de diez años.',
+];
+---
+<section class="hist" id="historia" aria-labelledby="hist-title">
+  <div class="hist__year display outline drift" aria-hidden="true" style="--drift-from:6rem;--drift-to:-6rem">2016</div>
+
+  <div class="wrap hist__grid">
+    <header class="hist__head reveal">
+      <p class="kicker">01 — La historia</p>
+      <h2 id="hist-title" class="display hist__title">
+        <span class="line-mask"><span>Un bar hecho</span></span>
+        <span class="line-mask"><span style="--d:.08s">por amigos,</span></span>
+        <span class="line-mask"><span class="serif" style="--d:.16s">para amigos.</span></span>
+      </h2>
+    </header>
+
+    <div class="hist__text reveal" style="--d:.1s">
+      <p class="hist__lead">
+        Skål nació de algo simple: un grupo de amigos que soñaba con tener su propio bar.
+        Un lugar donde la gente pudiera juntarse, quedarse horas y pasarla bien.
+      </p>
+      <p>
+        Un bar donde el tiempo no corra apurado. Donde una cerveza se convierte en dos
+        y una charla, en una noche entera. Donde podés venir con amigos, en pareja o solo,
+        y siempre sentir que estás en el lugar correcto.
+      </p>
+      <p>
+        Desde 2016, en Las Lomitas, se trata de las mesas compartidas. De las risas que se
+        escuchan desde la vereda. De las canciones que todos cantan. Acá no sos un número
+        ni una mesa más: sos de la casa.
+      </p>
+      <p class="hist__sign serif">— Walter y los socios</p>
+    </div>
+
+    <figure class="polaroid hist__p1 reveal" style="--d:.15s">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo">
+        <Picture src={brindis} alt="Amigos brindando con jarras de cerveza en la barra" formats={['avif', 'webp']} widths={[420, 720]} sizes="(min-width: 1024px) 30vw, 70vw" quality={60} />
+      </div>
+      <figcaption><span>Viernes · 23:40</span><span>Nº 014</span></figcaption>
+    </figure>
+
+    <figure class="polaroid hist__p2 reveal" style="--d:.25s">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo">
+        <Picture src={amigos} alt="Dos amigos riéndose en una mesa del bar" formats={['avif', 'webp']} widths={[360, 600]} sizes="(min-width: 1024px) 22vw, 52vw" quality={60} />
+      </div>
+      <figcaption><span>La mesa de siempre</span><span>’19</span></figcaption>
+    </figure>
+
+    <figure class="polaroid hist__p3 reveal" style="--d:.35s">
+      <div class="photo">
+        <Picture src={jarras} alt="Dos jarras de cerveza chocando en un brindis" formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 1024px) 18vw, 44vw" quality={60} />
+      </div>
+      <figcaption><span>¡Skål!</span><span>’24</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap hist__quote reveal">
+    <blockquote>
+      <p class="display">Los bares pasan.</p>
+      <p class="serif">Los lugares donde pasan cosas</p>
+      <p class="display hist__gold">se quedan para siempre.</p>
+    </blockquote>
+  </div>
+
+  <div class="wrap hist__ten">
+    <div class="hist__ten-n reveal" aria-hidden="true">
+      <span class="display">10</span>
+      <span class="mono">años de historias<br />en la Casona</span>
+    </div>
+    <ul class="hist__quotes">
+      {quotes.map((q, i) => (
+        <li class="reveal" style={`--d:${i * 0.08}s`}><span class="serif">“{q}”</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hist {
+    position: relative;
+    padding-block: clamp(6rem, 14vw, 12rem) clamp(4rem, 10vw, 8rem);
+    overflow: hidden;
+    background:
+      radial-gradient(60% 40% at 85% 10%, rgb(181 82 31 / .14), transparent 70%),
+      var(--ink);
+  }
+  .hist__year {
+    position: absolute;
+    top: 3rem;
+    right: -2vw;
+    font-size: clamp(9rem, 38vw, 34rem);
+    color: var(--gold);
+    opacity: .14;
+    line-height: .8;
+    pointer-events: none;
+  }
+  .hist__grid {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .hist__head { grid-column: 1 / -1; }
+  .hist__title {
+    margin-top: 1.2rem;
+    font-size: clamp(3.3rem, 12.5vw, 9.5rem);
+  }
+  .hist__title .serif { color: var(--gold); font-size: .78em; line-height: 1.1; }
+  .hist__text { grid-column: 1 / -1; max-width: 38rem; color: var(--cream-2); }
+  .hist__lead {
+    font-size: clamp(1.25rem, 1.1rem + .8vw, 1.65rem);
+    line-height: 1.35;
+    color: var(--cream);
+    font-variation-settings: 'wdth' 90;
+    font-weight: 500;
+  }
+  .hist__sign { color: var(--gold); font-size: 1.25rem; margin-top: 1.5rem; }
+
+  .hist__p1 { grid-column: 1 / 6; rotate: -4deg; }
+  .hist__p2 { grid-column: 3 / 7; rotate: 3.5deg; margin-top: -3rem; }
+  .hist__p3 { display: none; }
+  .hist__p1 .photo { aspect-ratio: 4 / 3; }
+  .hist__p2 .photo { aspect-ratio: 4 / 5; }
+  .hist__p3 .photo { aspect-ratio: 1; }
+  .polaroid { transition: rotate .6s var(--ease-out), scale .6s var(--ease-out); }
+  .polaroid:hover { rotate: 0deg; scale: 1.03; z-index: 5; }
+
+  .hist__quote {
+    margin-top: clamp(5rem, 12vw, 10rem);
+    text-align: center;
+  }
+  .hist__quote blockquote { margin: 0; }
+  .hist__quote p { margin: 0; }
+  .hist__quote .display { font-size: clamp(2.6rem, 9vw, 7.5rem); }
+  .hist__quote .serif { font-size: clamp(1.6rem, 5vw, 4rem); color: var(--cream-2); line-height: 1.2; }
+  .hist__gold { color: var(--gold); }
+
+  .hist__ten {
+    margin-top: clamp(4rem, 10vw, 8rem);
+    display: grid;
+    gap: 2rem;
+    border-top: 1px solid rgb(198 166 107 / .25);
+    padding-top: 2.5rem;
+  }
+  .hist__ten-n { display: flex; align-items: center; gap: 1rem; color: var(--rust-hi); }
+  .hist__ten-n .display { font-size: clamp(6rem, 22vw, 12rem); line-height: .8; }
+  .hist__ten-n .mono { color: var(--cream-2); line-height: 1.6; }
+  .hist__quotes { display: grid; }
+  .hist__quotes li {
+    padding-block: 1rem;
+    border-bottom: 1px dashed rgb(198 166 107 / .3);
+    font-size: clamp(1.3rem, 1rem + 1.6vw, 2.2rem);
+    line-height: 1.2;
+    transition: color .3s, padding .4s var(--ease-out);
+  }
+  .hist__quotes li:hover { color: var(--gold); padding-left: .75rem; }
+
+  @media (min-width: 1024px) {
+    .hist__grid { grid-template-columns: repeat(12, 1fr); gap: 3rem 2rem; align-items: start; }
+    .hist__head { grid-column: 1 / 9; }
+    .hist__text { grid-column: 7 / 12; grid-row: 2 / 4; padding-top: 2rem; }
+    .hist__p1 { grid-column: 1 / 6; grid-row: 2; margin-top: 1rem; }
+    .hist__p2 { grid-column: 4 / 7; grid-row: 3; margin-top: -6rem; }
+    .hist__p3 { display: block; grid-column: 10 / 13; grid-row: 1; rotate: 6deg; margin-top: 2rem; }
+    .hist__ten { grid-template-columns: 5fr 7fr; align-items: center; }
+  }
+</style>

@@ -1,0 +1,30 @@
+# SKÅL web — "Nos vemos en la Casona"
+
+Static marketing site for SKÅL Craft Beer (Italia 460, Las Lomitas). Astro, mobile-first, local SEO, WhatsApp bookings.
+Sources: `Brief de Marca_ Skål.pdf` (14 p.) and `Plantillas Skål (1).png` (gold SKÅL logo) from ~/Downloads.
+
+## Specs
+
+- S1 Repo + folder "skol web"; push; deploy.
+- S2 "Dirección creativa: Brooklyn Neighborhood Bar. Estética urbana, vintage, rock & chill, rústica y cálida, combinada con diseño editorial contemporáneo. Debe sentirse como un clásico de barrio, con personalidad propia, no como una franquicia."
+- S3 "Concepto de marca: «Nos vemos en la Casona». Un bar hecho por amigos, para amigos. El protagonista es el encuentro social, no el producto."
+- S4 Identidad visual: "Respetar el logo original." "Paleta nocturna: dorado, negro cálido, verde bosque, naranja óxido y crema." "Tipografías bold, condensadas y de gran tamaño." "Fotografías analógicas, espontáneas, con grano, flash e iluminación cálida." "Texturas sutiles, composiciones asimétricas y elementos gráficos vintage." "Animaciones de scroll fluidas y microinteracciones."
+- S5 Estructura: "Hero inmersivo con fotografía o video y el mensaje «Nos vemos en la Casona»." "Historia del bar." "La casona y su patio." "Carta gastronómica, cervezas y tragos." "Promociones." "Cumpleaños y eventos." "Reservas por WhatsApp." "Ubicación y horarios."
+- S6 "Priorizar mobile-first, rendimiento, SEO local y conversión a reservas."
+- S7 "Evitar plantillas gastronómicas genéricas, exceso de tarjetas, estética gourmet, referencias vikingas literales y minimalismo corporativo."
+- S8 "Utilizar el brief de marca y el logo adjuntos como fuente principal de identidad y comunicación."
+
+## Tasks
+
+- T1 S1 scaffold Astro + repo — inline
+- T2 S4,S8 assets: traced logo SVG, graded photos, fonts — inline
+- T3 S2-S7 sections + design system + animations — inline
+- T4 S6 SEO (JSON-LD BarOrPub, OG, sitemap), perf check — inline
+- T5 S1 GitHub repo, Pages deploy via Actions — inline
+- T6 visual QA iterations (mobile + desktop screenshots) — inline
+
+## Log
+
+- L1 (user, verbatim): "vamos a crear un nuevo proyecto q se llama skol web crea una carpeta y un repo y despues pushealo y desplegalo […] Diseñar y desarrollar una web para SKÅL Craft Beer, un bar gastronómico ubicado en una casona de Las Lomitas, Lomas de Zamora, fundado en 2016. […] creala y iterala hasta q este temrinada"
+- L2 user decisions: deploy GitHub Pages; repo private.
+- L3 public data (Facebook/Google listings): tel/WhatsApp +54 9 11 5455-0596, IG @sklcraftbeer, hours Lu-Mi & Do 17:30–01:30, Ju 17:30–02:30, Vi-Sá 17:30–03:30; coords -34.765995,-58.401846. No real photos or menu provided: stock photos (Unsplash License) and indicative menu are placeholders to replace.

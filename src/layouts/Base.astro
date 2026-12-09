@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { site, hours } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'SKÅL Craft Beer · Bar en Las Lomitas, Lomas de Zamora — Nos vemos en la Casona',
+  description = 'Bar de cerveza artesanal en una casona con patio en Las Lomitas, Lomas de Zamora. Hamburguesas, pizzas, rabas, tragos y promos todos los días desde las 17:30. Reservá por WhatsApp.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(`${base}/og.jpg`, Astro.site).href;
+
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarOrPub',
+  '@id': `${canonical}#bar`,
+  name: site.name,
+  alternateName: ['Skål', 'Skal Craft Beer', 'La Casona Skål'],
+  slogan: site.tagline,
+  description,
+  url: canonical,
+  image: ogImage,
+  logo: new URL(`${base}/favicon.svg`, Astro.site).href,
+  telephone: site.phoneE164,
+  email: site.email,
+  foundingDate: String(site.founded),
+  priceRange: '$$',
+  servesCuisine: ['Cerveza artesanal', 'Hamburguesas', 'Pizzas', 'Tragos', 'Bar'],
+  acceptsReservations: true,
+  hasMenu: `${canonical}#carta`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: `${site.address.neighborhood}, ${site.address.city}`,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  hasMap: site.mapsUrl,
+  areaServed: ['Lomas de Zamora', 'Las Lomitas', 'Banfield', 'Temperley'],
+  openingHoursSpecification: hours.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: `https://schema.org/${dayNames[h.day]}`,
+    opens: h.open,
+    closes: h.close,
+  })),
+  sameAs: [site.instagram, site.facebook],
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: `https://wa.me/${site.whatsapp}`,
+    name: 'Reservar por WhatsApp',
+  },
+};
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#15100b" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta name="geo.region" content="AR-B" />
+    <meta name="geo.placename" content="Lomas de Zamora" />
+    <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />
+    <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content="Nos vemos en la Casona · SKÅL Craft Beer" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <slot />
+    <div class="grain" aria-hidden="true"></div>
+  </body>
+</html>

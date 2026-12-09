@@ -1,0 +1,146 @@
+---
+import Icon from './Icon.astro';
+import { site, hours, waReserva } from '../data/site';
+---
+<section class="vis" id="visitanos" aria-labelledby="vis-title">
+  <div class="wrap vis__grid">
+    <div class="vis__info">
+      <p class="kicker reveal">07 — Ubicación y horarios</p>
+      <h2 id="vis-title" class="display vis__title reveal">
+        <span class="line-mask"><span>Italia 460.</span></span>
+        <span class="line-mask"><span class="serif" style="--d:.1s">Tu lugar en Las Lomitas.</span></span>
+      </h2>
+
+      <address class="vis__addr reveal">
+        <span>{site.address.street}, {site.address.neighborhood}</span>
+        <span>{site.address.city}, Buenos Aires</span>
+      </address>
+
+      <p class="vis__status mono reveal" data-open-status-long>Todos los días desde las 17:30</p>
+
+      <table class="vis__hours reveal" aria-label="Horarios">
+        <tbody>
+          {hours.map((h) => (
+            <tr data-day={h.day}>
+              <th scope="row">{h.label}</th>
+              <td><span class="vis__dots" aria-hidden="true"></span></td>
+              <td>{h.open} — {h.close}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="vis__ctas reveal">
+        <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener" data-track="maps"><Icon name="pin" /> Cómo llegar</a>
+        <a class="btn btn--ghost" href={waReserva} target="_blank" rel="noopener" data-track="reserva-visitanos"><Icon name="whatsapp" /> Reservar</a>
+        <a class="btn btn--ghost" href={`tel:${site.phoneE164}`} data-track="tel"><Icon name="phone" /> Llamar</a>
+      </div>
+    </div>
+
+    <div class="vis__map reveal" style="--d:.1s">
+      <div class="vis__frame" data-map data-src={site.mapsEmbed}>
+        <button type="button" class="vis__load" data-map-load>
+          <span class="display">Ver mapa</span>
+          <span class="mono">Italia 460 · Lomas de Zamora</span>
+        </button>
+      </div>
+      <p class="mono vis__near">Lomas de Zamora · Banfield · Temperley — a pocas cuadras.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vis {
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background: var(--forest);
+  }
+  .vis__grid { display: grid; gap: 3.5rem; }
+  .vis__title { margin-top: 1.2rem; font-size: clamp(3.4rem, 13vw, 8.5rem); }
+  .vis__title .serif { display: block; color: var(--gold); font-size: .46em; line-height: 1.2; margin-top: .2em; }
+  .vis__addr {
+    display: grid;
+    margin-top: 2rem;
+    font-style: normal;
+    font-size: 1.25rem;
+    font-variation-settings: 'wdth' 85;
+    font-weight: 600;
+  }
+  .vis__status {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-top: 1.4rem;
+    color: var(--gold);
+    font-size: .7rem;
+  }
+  .vis__status::before {
+    content: '';
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  :global(.is-open) .vis__status::before,
+  .vis__status.is-open::before { background: #6fd08c; box-shadow: 0 0 0 4px rgb(111 208 140 / .2); }
+
+  .vis__hours { width: 100%; max-width: 32rem; margin-top: 1rem; border-collapse: collapse; }
+  .vis__hours tr { border-bottom: 1px solid rgb(241 229 203 / .14); }
+  .vis__hours th, .vis__hours td { padding: .7rem 0; text-align: left; font-weight: 500; }
+  .vis__hours th { font-variation-settings: 'wdth' 85; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+  .vis__hours td:last-child { text-align: right; font-family: var(--f-mono); font-size: .9rem; white-space: nowrap; }
+  .vis__hours td:nth-child(2) { width: 100%; padding-inline: .7rem; }
+  .vis__dots { display: block; border-bottom: 1px dotted rgb(241 229 203 / .3); }
+  .vis__hours tr.is-today { color: var(--gold); }
+  .vis__hours tr.is-today th::after {
+    content: 'Hoy';
+    margin-left: .5rem;
+    padding: .1rem .4rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--f-mono);
+    font-size: .6rem;
+    vertical-align: middle;
+  }
+
+  .vis__ctas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+
+  .vis__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background:
+      repeating-linear-gradient(0deg, rgb(198 166 107 / .08) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgb(198 166 107 / .08) 0 1px, transparent 1px 44px),
+      var(--ink-2);
+    border: 1px solid rgb(198 166 107 / .3);
+  }
+  .vis__frame :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(.35) sepia(.35) contrast(1.05) brightness(.9);
+  }
+  .vis__load {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: .6rem;
+    text-align: center;
+    background: none;
+    border: 0;
+    color: var(--gold);
+    cursor: pointer;
+  }
+  .vis__load .display { font-size: 3rem; transition: scale .4s var(--ease-out); }
+  .vis__load:hover .display { scale: 1.06; }
+  .vis__load .mono { font-size: .65rem; color: var(--cream-2); }
+  .vis__near { margin-top: .9rem; font-size: .62rem; color: var(--cream-2); opacity: .8; }
+
+  @media (min-width: 1024px) {
+    .vis__grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .vis__frame { aspect-ratio: 1; }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import Logo from '../assets/logo-skal.svg';
+import Icon from './Icon.astro';
+import { site, waReserva } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap">
+    <p class="ft__line display reveal">
+      Siempre hay un motivo <span class="serif">para brindar.</span>
+    </p>
+
+    <div class="ft__cols">
+      <div>
+        <p class="mono ft__k">Dirección</p>
+        <p>{site.address.street}<br />{site.address.neighborhood}, {site.address.city}</p>
+      </div>
+      <div>
+        <p class="mono ft__k">Horario</p>
+        <p>Todos los días<br />desde las 17:30</p>
+      </div>
+      <div>
+        <p class="mono ft__k">Hablemos</p>
+        <p>
+          <a class="link-u" href={waReserva} target="_blank" rel="noopener">WhatsApp {site.phoneDisplay}</a><br />
+          <a class="link-u" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+      <div>
+        <p class="mono ft__k">Seguinos</p>
+        <p class="ft__social">
+          <a href={site.instagram} target="_blank" rel="noopener" class="link-u"><Icon name="instagram" /> {site.instagramHandle}</a>
+          <a href={site.facebook} target="_blank" rel="noopener" class="link-u">Facebook</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft__logo" aria-hidden="true"><Logo /></div>
+
+  <div class="wrap ft__base mono">
+    <span>© {year} Skål Craft Beer · Hecho por amigos, para amigos.</span>
+    <span>Fotos ilustrativas · Unsplash</span>
+    <a href="#top" class="link-u">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    position: relative;
+    padding-top: clamp(5rem, 10vw, 8rem);
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    background: var(--ink);
+    overflow: hidden;
+  }
+  .ft__line { font-size: clamp(2.8rem, 10vw, 8rem); max-width: 12ch; }
+  .ft__line .serif { display: block; color: var(--gold); font-size: .7em; }
+  .ft__cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgb(198 166 107 / .25);
+  }
+  .ft__k { color: var(--gold); font-size: .64rem; margin-bottom: .6rem; }
+  .ft__cols p:not(.ft__k) { color: var(--cream-2); font-size: .98rem; overflow-wrap: anywhere; }
+  .ft__cols a { text-decoration: none; }
+  .ft__social { display: grid; gap: .3rem; }
+  .ft__social a { display: inline-flex; align-items: center; gap: .4rem; }
+  .ft__social svg { width: 1.1rem; height: 1.1rem; }
+  .ft__logo {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    padding-inline: var(--pad);
+    color: var(--gold);
+    opacity: .95;
+  }
+  .ft__logo :global(svg) { width: 100%; height: auto; max-width: var(--max); margin-inline: auto; }
+  .ft__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .8rem 2rem;
+    margin-top: 2.5rem;
+    font-size: .6rem;
+    color: var(--muted);
+  }
+  .ft__base a { text-decoration: none; }
+  @media (min-width: 1024px) {
+    .ft__cols { grid-template-columns: repeat(4, 1fr); }
+    .ft { padding-bottom: 2.5rem; }
+  }
+</style>

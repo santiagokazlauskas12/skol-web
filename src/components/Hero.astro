@@ -1,0 +1,189 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import heroImg from '../assets/photos/juntada-mesa.jpg';
+import { waReserva, site } from '../data/site';
+---
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__bg photo" aria-hidden="true">
+    <Picture
+      src={heroImg}
+      alt=""
+      formats={['avif', 'webp']}
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      quality={62}
+    />
+  </div>
+
+  <div class="hero__in wrap">
+    <p class="hero__meta mono" data-intro style="--d:.1s">
+      <span>Est. {site.founded}</span>
+      <span class="hero__sep" aria-hidden="true"></span>
+      <span>Las Lomitas · Lomas de Zamora</span>
+    </p>
+
+    <h1 id="hero-title" class="hero__title display" data-intro>
+      <span class="line-mask"><span style="--d:.15s">Nos vemos</span></span>
+      <span class="line-mask hero__en"><span class="serif" style="--d:.3s">en la</span></span>
+      <span class="line-mask hero__big"><span style="--d:.42s">Casona</span></span>
+    </h1>
+
+    <div class="hero__foot" data-intro>
+      <p class="hero__lede" style="--d:.7s">
+        Un bar hecho por amigos, para juntarse con amigos.
+        Cerveza tirada, mesas largas y música que todos cantan.
+      </p>
+      <div class="hero__ctas" style="--d:.82s">
+        <a class="btn" href={waReserva} target="_blank" rel="noopener" data-track="reserva-hero">
+          <Icon name="whatsapp" /> Reservá tu mesa
+        </a>
+        <a class="btn btn--ghost" href="#carta">Ver la carta <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero__stamp stamp" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+    <text><textPath href="#circ">CRAFT BEER · LAS LOMITAS · DESDE 2016 · LA CASONA ·</textPath></text>
+    <circle cx="100" cy="100" r="44" fill="none" stroke="currentColor" stroke-width="1" />
+    <text class="hero__stamp-n" x="100" y="112" text-anchor="middle">10</text>
+  </svg>
+
+  <a href="#historia" class="hero__scroll mono" aria-label="Bajar a la historia">
+    <span>Scroll</span><i></i>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    animation: heroZoom 2.4s var(--ease-out) both;
+  }
+  .hero__bg :global(img) { object-position: 55% 40%; }
+  .hero__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg, rgb(21 16 11 / .65) 0%, rgb(21 16 11 / .1) 28%, rgb(21 16 11 / .35) 55%, rgb(21 16 11 / .96) 100%),
+      linear-gradient(90deg, rgb(21 16 11 / .55), transparent 70%);
+  }
+  @keyframes heroZoom { from { scale: 1.12; filter: brightness(.4); } to { scale: 1; filter: none; } }
+
+  .hero__in {
+    padding-top: 7rem;
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    color: var(--gold);
+    font-size: .7rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero__sep { width: 1.8rem; height: 1px; background: currentColor; }
+
+  .hero__title {
+    font-size: clamp(4.1rem, 19vw, 15.5rem);
+    color: var(--cream);
+    text-shadow: 0 4px 40px rgb(0 0 0 / .35);
+  }
+  .hero__en {
+    font-size: .42em;
+    line-height: 1.05;
+    color: var(--gold);
+    padding-left: .2em;
+    margin-block: -.06em -.02em;
+  }
+  .hero__en > span { padding-right: .15em; }
+  .hero__big { color: var(--gold); }
+
+  .hero__foot {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 1.75rem;
+  }
+  :global(.js) .hero__foot > * {
+    opacity: 0;
+    translate: 0 1.2rem;
+    transition: opacity 1s var(--ease-out), translate 1s var(--ease-out);
+    transition-delay: var(--d);
+  }
+  :global(.js) .hero__foot.is-in > * { opacity: 1; translate: 0 0; }
+  :global(.js) .hero__meta { opacity: 0; transition: opacity 1s var(--ease-out) .1s; }
+  :global(.js) .hero__meta.is-in { opacity: 1; }
+
+  .hero__lede {
+    max-width: 30ch;
+    margin: 0;
+    font-size: clamp(1.05rem, 1rem + .5vw, 1.35rem);
+    line-height: 1.4;
+    color: var(--cream-2);
+  }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hero__ctas .btn { flex: 1 1 auto; }
+
+  .hero__stamp {
+    position: absolute;
+    top: 5.8rem;
+    right: var(--pad);
+    width: clamp(6.5rem, 22vw, 11rem);
+    color: var(--gold);
+    font-family: var(--f-mono);
+    font-size: 15.5px;
+    letter-spacing: 2.6px;
+    fill: currentColor;
+    opacity: .9;
+  }
+  .hero__stamp-n { font-family: var(--f-display); font-size: 46px; letter-spacing: 0; }
+
+  .hero__scroll {
+    position: absolute;
+    right: var(--pad);
+    bottom: 2.2rem;
+    display: none;
+    align-items: center;
+    gap: .8rem;
+    font-size: .65rem;
+    color: var(--cream-2);
+    text-decoration: none;
+    writing-mode: vertical-rl;
+  }
+  .hero__scroll i {
+    width: 1px;
+    height: 4rem;
+    background: linear-gradient(var(--gold) 50%, transparent 50%) 0 0 / 1px 200%;
+    animation: drip 1.8s var(--ease-io) infinite;
+  }
+  @keyframes drip { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+
+  @media (min-width: 768px) {
+    .hero__foot { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+    .hero__ctas .btn { flex: none; }
+    .hero__in { padding-bottom: 4rem; }
+    .hero__scroll { display: flex; }
+    .hero__foot { padding-right: 4rem; }
+  }
+  @media (min-width: 1024px) {
+    .hero__title { padding-left: .02em; }
+    .hero__en { padding-left: 1.2em; }
+    .hero__big { margin-left: .5em; }
+    .hero__stamp { top: 7rem; }
+  }
+</style>

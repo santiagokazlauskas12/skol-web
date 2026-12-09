@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Historia from '../components/Historia.astro';
+import Casona from '../components/Casona.astro';
+import Carta from '../components/Carta.astro';
+import Promos from '../components/Promos.astro';
+import Eventos from '../components/Eventos.astro';
+import Reservas from '../components/Reservas.astro';
+import Visitanos from '../components/Visitanos.astro';
+import Footer from '../components/Footer.astro';
+import { moments } from '../data/site';
+---
+<Base>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Marquee items={moments} tone="rust" tilt={-2} />
+    <Historia />
+    <Casona />
+    <Carta />
+    <Marquee items={['Rabas', 'Hamburguesas', 'Pizzas', 'Cerveza tirada', 'Copones de fernet', 'Tragos']} tone="gold" tilt={1.5} speed={44} reverse />
+    <Promos />
+    <Eventos />
+    <Reservas />
+    <Visitanos />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

@@ -1,0 +1,137 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { promos, waReserva } from '../data/site';
+import tirada from '../assets/photos/tirada.jpg';
+---
+<section class="promo" id="promos" aria-labelledby="promo-title">
+  <div class="wrap">
+    <div class="promo__head">
+      <div class="reveal">
+        <p class="kicker">04 — Promos</p>
+        <h2 id="promo-title" class="display promo__title">
+          <span class="line-mask"><span>Hoy la casona</span></span>
+          <span class="line-mask"><span class="serif" style="--d:.1s">se llena de brindis.</span></span>
+        </h2>
+      </div>
+      <figure class="promo__img photo parallax reveal" style="--d:.15s">
+        <Picture src={tirada} alt="Cerveza tirada desde la canilla" formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 1024px) 28vw, 60vw" quality={58} loading="lazy" />
+      </figure>
+    </div>
+
+    <ul class="promo__list">
+      {promos.map((p, i) => (
+        <li class="promo__row reveal" style={`--d:${i * 0.06}s`} data-days={p.days.join(',')}>
+          <span class="promo__big display">{p.big}</span>
+          <div class="promo__txt">
+            <h3 class="display">{p.title}</h3>
+            <p>{p.detail}</p>
+            <p class="serif promo__line">{p.line}</p>
+          </div>
+          <span class="promo__when mono">
+            <b class="promo__today" aria-hidden="true">Hoy</b>
+            {p.when}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="promo__foot reveal">
+      <p class="mono">Promos sujetas a disponibilidad. Consultá las del día por WhatsApp.</p>
+      <a class="btn btn--rust" href={waReserva} target="_blank" rel="noopener" data-track="promo-wa">
+        <Icon name="whatsapp" /> Guardame una mesa
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .promo {
+    position: relative;
+    padding-block: clamp(6rem, 12vw, 10rem);
+    background:
+      radial-gradient(60% 50% at 100% 30%, rgb(198 166 107 / .1), transparent 70%),
+      var(--ink-2);
+  }
+  .promo__head { display: grid; gap: 2rem; align-items: end; }
+  .promo__title { margin-top: 1.2rem; font-size: clamp(3.2rem, 12vw, 9.5rem); }
+  .promo__title .serif { color: var(--gold); font-size: .62em; line-height: 1.15; }
+  .promo__img {
+    width: min(62%, 22rem);
+    aspect-ratio: 3 / 4;
+    justify-self: end;
+    rotate: 3deg;
+    margin-top: -1rem;
+  }
+
+  .promo__list { margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .promo__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .6rem 2rem;
+    padding-block: 1.8rem;
+    border-top: 1px dashed rgb(198 166 107 / .45);
+    transition: background .4s;
+  }
+  .promo__row:last-child { border-bottom: 1px dashed rgb(198 166 107 / .45); }
+  .promo__row::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--pad) * -1);
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(181 82 31 / .0), rgb(181 82 31 / .18), rgb(181 82 31 / 0));
+    opacity: 0;
+    transition: opacity .5s;
+  }
+  .promo__row:hover::before, .promo__row.is-today::before { opacity: 1; }
+  .promo__big {
+    font-size: clamp(4.2rem, 17vw, 9rem);
+    color: var(--gold);
+    line-height: .82;
+    transition: color .3s, translate .5s var(--ease-out);
+  }
+  .promo__row:hover .promo__big { color: var(--gold-hi); translate: .4rem 0; }
+  .promo__txt h3 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1; }
+  .promo__txt p { margin: .35rem 0 0; color: var(--cream-2); }
+  .promo__line { color: var(--gold) !important; font-size: 1.15rem; }
+  .promo__when {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    align-self: start;
+    justify-self: start;
+    padding: .5rem .8rem;
+    border: 1.5px solid var(--rust-hi);
+    color: var(--rust-hi);
+    font-size: .66rem;
+    rotate: -2deg;
+  }
+  .promo__today {
+    display: none;
+    padding: .1rem .4rem;
+    background: var(--rust-hi);
+    color: var(--cream);
+  }
+  .promo__row.is-today .promo__today { display: inline-block; }
+  .promo__row.is-today .promo__when { background: rgb(210 103 44 / .12); }
+
+  .promo__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .promo__foot .mono { margin: 0; color: var(--muted); font-size: .68rem; }
+
+  @media (min-width: 768px) {
+    .promo__row { grid-template-columns: minmax(12rem, 1.1fr) 2fr auto; align-items: center; }
+    .promo__when { justify-self: end; align-self: center; }
+  }
+  @media (min-width: 1024px) {
+    .promo__head { grid-template-columns: 2fr 1fr; }
+    .promo__img { width: 100%; margin-top: 0; }
+  }
+</style>
