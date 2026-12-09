@@ -7,21 +7,21 @@ import tirada from '../assets/photos/tirada.jpg';
 <section class="promo" id="promos" aria-labelledby="promo-title">
   <div class="wrap">
     <div class="promo__head">
-      <div class="reveal">
+      <div>
         <p class="kicker">04 — Promos</p>
         <h2 id="promo-title" class="display promo__title">
           <span class="line-mask"><span>Hoy la casona</span></span>
-          <span class="line-mask"><span class="serif" style="--d:.1s">se llena de brindis.</span></span>
+          <span class="line-mask"><span class="serif">se llena de brindis.</span></span>
         </h2>
       </div>
-      <figure class="promo__img photo parallax reveal" style="--d:.15s">
+      <figure class="promo__img photo parallax">
         <Picture src={tirada} alt="Cerveza tirada desde la canilla" formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 1024px) 28vw, 60vw" quality={58} loading="lazy" />
       </figure>
     </div>
 
     <ul class="promo__list">
       {promos.map((p, i) => (
-        <li class="promo__row reveal" style={`--d:${i * 0.06}s`} data-days={p.days.join(',')}>
+        <li class="promo__row" data-days={p.days.join(',')}>
           <span class="promo__big display">{p.big}</span>
           <div class="promo__txt">
             <h3 class="display">{p.title}</h3>
@@ -36,7 +36,7 @@ import tirada from '../assets/photos/tirada.jpg';
       ))}
     </ul>
 
-    <div class="promo__foot reveal">
+    <div class="promo__foot">
       <p class="mono">Promos sujetas a disponibilidad. Consultá las del día por WhatsApp.</p>
       <a class="btn btn--rust" href={waReserva} target="_blank" rel="noopener" data-track="promo-wa">
         <Icon name="whatsapp" /> Guardame una mesa

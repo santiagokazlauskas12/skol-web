@@ -3,29 +3,6 @@ import { hours, site } from '../data/site';
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 
-/* ---------- Reveal on scroll ---------- */
-function reveals() {
-  const targets = $$('.reveal, [data-intro]');
-  if (!('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-in'));
-    return;
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      }
-    },
-    { rootMargin: '0px 0px -10% 0px', threshold: 0 },
-  );
-  targets.forEach((el) => io.observe(el));
-  // Intro elements animate right away.
-  requestAnimationFrame(() => $$('[data-intro]').forEach((el) => el.classList.add('is-in')));
-}
-
 /* ---------- Header, dock, menu ---------- */
 function chrome() {
   const header = $('[data-header]');
@@ -250,7 +227,6 @@ function map() {
   });
 }
 
-reveals();
 chrome();
 status();
 setInterval(status, 60_000);

@@ -15,16 +15,16 @@ const quotes = [
   <div class="hist__year display outline drift" aria-hidden="true" style="--drift-from:6rem;--drift-to:-6rem">2016</div>
 
   <div class="wrap hist__grid">
-    <header class="hist__head reveal">
+    <header class="hist__head">
       <p class="kicker">01 — La historia</p>
       <h2 id="hist-title" class="display hist__title">
         <span class="line-mask"><span>Un bar hecho</span></span>
-        <span class="line-mask"><span style="--d:.08s">por amigos,</span></span>
-        <span class="line-mask"><span class="serif" style="--d:.16s">para amigos.</span></span>
+        <span class="line-mask"><span>por amigos,</span></span>
+        <span class="line-mask"><span class="serif">para amigos.</span></span>
       </h2>
     </header>
 
-    <div class="hist__text reveal" style="--d:.1s">
+    <div class="hist__text">
       <p class="hist__lead">
         Skål nació de algo simple: un grupo de amigos que soñaba con tener su propio bar.
         Un lugar donde la gente pudiera juntarse, quedarse horas y pasarla bien.
@@ -42,7 +42,7 @@ const quotes = [
       <p class="hist__sign serif">— Walter y los socios</p>
     </div>
 
-    <figure class="polaroid hist__p1 reveal" style="--d:.15s">
+    <figure class="polaroid hist__p1">
       <span class="tape" aria-hidden="true"></span>
       <div class="photo">
         <Picture src={brindis} alt="Amigos brindando con jarras de cerveza en la barra" formats={['avif', 'webp']} widths={[420, 720]} sizes="(min-width: 1024px) 30vw, 70vw" quality={60} />
@@ -50,7 +50,7 @@ const quotes = [
       <figcaption><span>Viernes · 23:40</span><span>Nº 014</span></figcaption>
     </figure>
 
-    <figure class="polaroid hist__p2 reveal" style="--d:.25s">
+    <figure class="polaroid hist__p2">
       <span class="tape" aria-hidden="true"></span>
       <div class="photo">
         <Picture src={amigos} alt="Dos amigos riéndose en una mesa del bar" formats={['avif', 'webp']} widths={[360, 600]} sizes="(min-width: 1024px) 22vw, 52vw" quality={60} />
@@ -58,7 +58,7 @@ const quotes = [
       <figcaption><span>La mesa de siempre</span><span>’19</span></figcaption>
     </figure>
 
-    <figure class="polaroid hist__p3 reveal" style="--d:.35s">
+    <figure class="polaroid hist__p3">
       <div class="photo">
         <Picture src={jarras} alt="Dos jarras de cerveza chocando en un brindis" formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 1024px) 18vw, 44vw" quality={60} />
       </div>
@@ -66,7 +66,7 @@ const quotes = [
     </figure>
   </div>
 
-  <div class="wrap hist__quote reveal">
+  <div class="wrap hist__quote">
     <blockquote>
       <p class="display">Los bares pasan.</p>
       <p class="serif">Los lugares donde pasan cosas</p>
@@ -75,13 +75,13 @@ const quotes = [
   </div>
 
   <div class="wrap hist__ten">
-    <div class="hist__ten-n reveal" aria-hidden="true">
+    <div class="hist__ten-n" aria-hidden="true">
       <span class="display">10</span>
       <span class="mono">años de historias<br />en la Casona</span>
     </div>
     <ul class="hist__quotes">
       {quotes.map((q, i) => (
-        <li class="reveal" style={`--d:${i * 0.08}s`}><span class="serif">“{q}”</span></li>
+        <li><span class="serif">“{q}”</span></li>
       ))}
     </ul>
   </div>

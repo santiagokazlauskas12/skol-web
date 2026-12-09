@@ -19,21 +19,21 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
 <section class="carta" id="carta" aria-labelledby="carta-title">
   <div class="wrap">
     <header class="carta__head">
-      <div class="reveal">
+      <div>
         <p class="kicker">03 — La carta</p>
         <h2 id="carta-title" class="display carta__title">
           <span class="line-mask"><span>Para la mesa</span></span>
-          <span class="line-mask"><span class="serif" style="--d:.1s">del medio.</span></span>
+          <span class="line-mask"><span class="serif">del medio.</span></span>
         </h2>
       </div>
-      <p class="carta__intro reveal" style="--d:.1s">
+      <p class="carta__intro">
         Platos abundantes, de esos que llegan a la mesa y te hacen pensar:
         <em>¿esto es una cervecería o un bodegón?</em> Cerveza tirada como corresponde y
         copones de fernet que no pasan desapercibidos.
       </p>
     </header>
 
-    <div class="carta__tabs reveal" role="tablist" aria-label="Secciones de la carta" data-tabs>
+    <div class="carta__tabs" role="tablist" aria-label="Secciones de la carta" data-tabs>
       {menu.map((s, i) => (
         <button
           role="tab"
@@ -73,7 +73,7 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
       ))}
     </div>
 
-    <div class="carta__foot reveal">
+    <div class="carta__foot">
       <p class="mono">Infaltables: Rabas · Hamburguesas · Pizzas — Opciones veggie y sin alcohol.</p>
       <a class="btn btn--ink" href={waCarta} target="_blank" rel="noopener" data-track="carta-wa">
         <Icon name="whatsapp" /> Pedí la carta con precios

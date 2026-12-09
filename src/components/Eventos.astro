@@ -14,12 +14,12 @@ const steps = [
 ---
 <section class="ev" id="eventos" aria-labelledby="ev-title">
   <div class="wrap ev__grid">
-    <div class="ev__head reveal">
+    <div class="ev__head">
       <p class="kicker">05 — Cumpleaños y eventos</p>
       <h2 id="ev-title" class="display ev__title">
         <span class="line-mask"><span>¿Cumple?</span></span>
-        <span class="line-mask"><span class="serif" style="--d:.1s">Lo festejamos</span></span>
-        <span class="line-mask"><span style="--d:.18s">en la Casona.</span></span>
+        <span class="line-mask"><span class="serif">Lo festejamos</span></span>
+        <span class="line-mask"><span>en la Casona.</span></span>
       </h2>
       <p class="ev__lead">
         El bar donde la gente vive sus momentos importantes. Cumpleaños, despedidas,
@@ -31,10 +31,10 @@ const steps = [
     </div>
 
     <div class="ev__photos">
-      <figure class="photo ev__f1 reveal">
+      <figure class="photo ev__f1">
         <Picture src={fiesta} alt="Grupo de amigos festejando de noche" formats={['avif', 'webp']} widths={[480, 860]} sizes="(min-width: 1024px) 34vw, 86vw" quality={58} loading="lazy" />
       </figure>
-      <figure class="polaroid ev__f2 reveal" style="--d:.15s">
+      <figure class="polaroid ev__f2">
         <span class="tape" aria-hidden="true"></span>
         <div class="photo">
           <Picture src={flash} alt="Amigas brindando con pintas de cerveza" formats={['avif', 'webp']} widths={[320, 560]} sizes="(min-width: 1024px) 18vw, 46vw" quality={58} loading="lazy" />
@@ -45,7 +45,7 @@ const steps = [
 
     <ol class="ev__steps">
       {steps.map((s, i) => (
-        <li class="reveal" style={`--d:${i * 0.08}s`}>
+        <li>
           <span class="display ev__n">{s.n}</span>
           <h3 class="display">{s.t}</h3>
           <p>{s.d}</p>
@@ -53,7 +53,7 @@ const steps = [
       ))}
     </ol>
 
-    <div class="ev__cta reveal">
+    <div class="ev__cta">
       <a class="btn btn--ink" href={waEvento} target="_blank" rel="noopener" data-track="evento-wa">
         <Icon name="whatsapp" /> Quiero festejar en Skål
       </a>

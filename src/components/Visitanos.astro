@@ -5,20 +5,20 @@ import { site, hours, waReserva } from '../data/site';
 <section class="vis" id="visitanos" aria-labelledby="vis-title">
   <div class="wrap vis__grid">
     <div class="vis__info">
-      <p class="kicker reveal">07 — Ubicación y horarios</p>
-      <h2 id="vis-title" class="display vis__title reveal">
+      <p class="kicker">07 — Ubicación y horarios</p>
+      <h2 id="vis-title" class="display vis__title">
         <span class="line-mask"><span>Italia 460.</span></span>
-        <span class="line-mask"><span class="serif" style="--d:.1s">Tu lugar en Las Lomitas.</span></span>
+        <span class="line-mask"><span class="serif">Tu lugar en Las Lomitas.</span></span>
       </h2>
 
-      <address class="vis__addr reveal">
+      <address class="vis__addr">
         <span>{site.address.street}, {site.address.neighborhood}</span>
         <span>{site.address.city}, Buenos Aires</span>
       </address>
 
-      <p class="vis__status mono reveal" data-open-status-long>Todos los días desde las 17:30</p>
+      <p class="vis__status mono" data-open-status-long>Todos los días desde las 17:30</p>
 
-      <table class="vis__hours reveal" aria-label="Horarios">
+      <table class="vis__hours" aria-label="Horarios">
         <tbody>
           {hours.map((h) => (
             <tr data-day={h.day}>
@@ -30,14 +30,14 @@ import { site, hours, waReserva } from '../data/site';
         </tbody>
       </table>
 
-      <div class="vis__ctas reveal">
+      <div class="vis__ctas">
         <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener" data-track="maps"><Icon name="pin" /> Cómo llegar</a>
         <a class="btn btn--ghost" href={waReserva} target="_blank" rel="noopener" data-track="reserva-visitanos"><Icon name="whatsapp" /> Reservar</a>
         <a class="btn btn--ghost" href={`tel:${site.phoneE164}`} data-track="tel"><Icon name="phone" /> Llamar</a>
       </div>
     </div>
 
-    <div class="vis__map reveal" style="--d:.1s">
+    <div class="vis__map">
       <div class="vis__frame" data-map data-src={site.mapsEmbed}>
         <button type="button" class="vis__load" data-map-load>
           <span class="display">Ver mapa</span>

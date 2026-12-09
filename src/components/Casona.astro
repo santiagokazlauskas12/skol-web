@@ -16,22 +16,22 @@ const beats = [
 ---
 <section class="cas" id="casona" aria-labelledby="cas-title">
   <div class="wrap cas__top">
-    <p class="kicker reveal">02 — La casona y su patio</p>
-    <h2 id="cas-title" class="display cas__title reveal">
+    <p class="kicker">02 — La casona y su patio</p>
+    <h2 id="cas-title" class="display cas__title">
       <span class="line-mask"><span>En Las Lomitas</span></span>
-      <span class="line-mask"><span style="--d:.08s">hay muchos bares.</span></span>
-      <span class="line-mask cas__alt"><span class="serif" style="--d:.16s">Pero hay uno que todos</span></span>
-      <span class="line-mask cas__alt"><span class="serif" style="--d:.22s">conocen como <em>la casona</em>.</span></span>
+      <span class="line-mask"><span>hay muchos bares.</span></span>
+      <span class="line-mask cas__alt"><span class="serif">Pero hay uno que todos</span></span>
+      <span class="line-mask cas__alt"><span class="serif">conocen como <em>la casona</em>.</span></span>
     </h2>
   </div>
 
-  <div class="cas__hero photo parallax reveal">
+  <div class="cas__hero photo parallax">
     <Picture src={patio} alt="El patio de noche, con guirnaldas de luces entre los árboles y mesas" formats={['avif', 'webp']} widths={[640, 1024, 1600]} sizes="100vw" quality={60} />
     <span class="cas__label mono">El patio · 21:15</span>
   </div>
 
   <div class="wrap cas__body">
-    <div class="cas__copy reveal">
+    <div class="cas__copy">
       <p class="cas__lead">
         Un lugar que no parece un bar más. Donde siempre parece que está pasando algo.
         Acá las noches no se miden por la cantidad de tragos: se miden por las historias que quedan.
@@ -43,7 +43,7 @@ const beats = [
 
     <ol class="cas__beats">
       {beats.map((b, i) => (
-        <li class="reveal" style={`--d:${i * 0.07}s`}>
+        <li>
           <span class="cas__n serif">{b.n}</span>
           <div>
             <h3 class="display">{b.t}</h3>
