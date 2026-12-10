@@ -72,7 +72,8 @@ import { waReserva, site } from '../data/site';
     z-index: -1;
     animation: heroZoom 2.4s var(--ease-out) both;
   }
-  .hero__bg :global(img) { object-position: 55% 40%; }
+  .hero__bg :global(img) { object-position: 80% 30%; }
+  @media (min-width: 768px) { .hero__bg :global(img) { object-position: 62% 30%; } }
   .hero__bg::before {
     content: '';
     position: absolute;

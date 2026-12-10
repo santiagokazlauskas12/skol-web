@@ -2,18 +2,18 @@
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { menu, waCarta } from '../data/site';
-import papas from '../assets/photos/mesa-comida.jpg';
+import rabas from '../assets/photos/mesa-comida.jpg';
 import burger from '../assets/photos/burger.jpg';
 import pizza from '../assets/photos/pizza.jpg';
 import flight from '../assets/photos/flight.jpg';
 import trago from '../assets/photos/trago.jpg';
 
 const photos: Record<string, { src: ImageMetadata; alt: string }> = {
-  compartir: { src: papas, alt: 'Mesa con platos para compartir y cervezas brindando' },
-  burgers: { src: burger, alt: 'Hamburguesa doble con cheddar y papas fritas' },
-  pizzas: { src: pizza, alt: 'Porción de pizza con muzzarella estirándose' },
-  birras: { src: flight, alt: 'Degustación de cinco estilos de cerveza artesanal' },
-  tragos: { src: trago, alt: 'Trago servido en vaso corto sobre la barra' },
+  compartir: { src: rabas, alt: 'Tabla de rabas con papas fritas y limón' },
+  burgers: { src: burger, alt: 'Hamburguesa de Skål con papas y una pinta de cerveza' },
+  pizzas: { src: pizza, alt: 'Pizza con morrones y aceitunas junto a una cerveza negra' },
+  birras: { src: flight, alt: 'Una rubia y una negra recién tiradas sobre la mesa' },
+  tragos: { src: trago, alt: 'Copón de fernet con coca junto a la botella en la barra' },
 };
 ---
 <section class="carta" id="carta" aria-labelledby="carta-title">

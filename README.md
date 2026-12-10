@@ -19,9 +19,9 @@ npm run build    # genera dist/
 | Fotos | `src/assets/photos/` (mismo nombre de archivo) |
 | Textos de cada sección | `src/components/*.astro` |
 
-Las fotos actuales son ilustrativas (Unsplash License) y la carta y las promos son orientativas:
-reemplazalas por fotos reales del bar y por la carta vigente antes del lanzamiento.
-`npm run assets` regenera el logo vectorizado, la imagen social y descarga y gradúa las fotos de `scripts/prepare-assets.mjs`.
+Las fotos son de la sesión del bar (carpetas FOTOS). La carta y las promos son orientativas: confirmalas antes del lanzamiento.
+`node scripts/import-photos.mjs <carpeta-descargas>` vuelve a importar y graduar las fotos elegidas (mapa dentro del script).
+`npm run assets` regenera el logo vectorizado, el favicon y la imagen social.
 
 ## Deploy
 
