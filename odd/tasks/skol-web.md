@@ -13,6 +13,7 @@ Sources: `Brief de Marca_ Skål.pdf` (14 p.) and `Plantillas Skål (1).png` (gol
 - S6 "Priorizar mobile-first, rendimiento, SEO local y conversión a reservas."
 - S7 "Evitar plantillas gastronómicas genéricas, exceso de tarjetas, estética gourmet, referencias vikingas literales y minimalismo corporativo."
 - S8 "Utilizar el brief de marca y el logo adjuntos como fuente principal de identidad y comunicación."
+- S9 "hay algunos errores esteticos. de cosas q se pisan , se solapan , o por colores no se ven. dale unas iteracines"
 
 ## Tasks
 
@@ -22,6 +23,7 @@ Sources: `Brief de Marca_ Skål.pdf` (14 p.) and `Plantillas Skål (1).png` (gol
 - [x] T4 S6 SEO (JSON-LD BarOrPub, OG, sitemap), perf check — inline — QA commit
 - [x] T5 S1 GitHub repo, Pages deploy via Actions — inline — f128cf1 (run OK)
 - [x] T6 visual QA iterations (mobile + desktop screenshots) — inline — QA commit
+- [x] T7 S9 visual polish iterations: overlaps and low-contrast fixes at 360/390/768/1024/1440 — worker — polish commit
 
 ## Log
 
@@ -30,3 +32,5 @@ Sources: `Brief de Marca_ Skål.pdf` (14 p.) and `Plantillas Skål (1).png` (gol
 - L3 public data (Facebook/Google listings): tel/WhatsApp +54 9 11 5455-0596, IG @sklcraftbeer, hours Lu-Mi & Do 17:30–01:30, Ju 17:30–02:30, Vi-Sá 17:30–03:30; coords -34.765995,-58.401846. No real photos or menu provided: stock photos (Unsplash License) and indicative menu are placeholders to replace.
 - L4 GitHub free plan rejects Pages on private repos (422); user chose: public repo + Pages, ran `gh auth refresh -s workflow`.
 - L5 QA: Lighthouse (local preview, mobile) perf 91 / a11y 100 / best-practices 100 / SEO 100; functional check of WhatsApp form, tabs, menu, open status OK; no horizontal overflow at 390/1440.
+- L6 (user, verbatim): "biien , la pagina esta ecxelente. hay algunos errores esteticos. de cosas q se pisan , se solapan , o por colores no se ven. dale unas iteracines"
+- L7 (user): scroll reveal removed on request ("no que vaya apareciendo todo en el scroll") — commit 6dc0c84; keep it that way.

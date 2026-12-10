@@ -128,11 +128,16 @@ import tirada from '../assets/photos/tirada.jpg';
   .promo__foot .mono { margin: 0; color: var(--muted); font-size: .68rem; }
 
   @media (min-width: 768px) {
-    .promo__row { grid-template-columns: minmax(12rem, 1.1fr) 2fr auto; align-items: center; }
+    /* Shared columns: the big figure never runs under the promo name. */
+    .promo__list { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; }
+    .promo__row { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+    .promo__big { font-size: clamp(4rem, 9vw, 8rem); }
     .promo__when { justify-self: end; align-self: center; }
   }
   @media (min-width: 1024px) {
-    .promo__head { grid-template-columns: 2fr 1fr; }
+    .promo__head { grid-template-columns: 2fr 1fr; column-gap: 3rem; }
+    /* Keep the title inside its column so it never slides under the photo. */
+    .promo__title { font-size: clamp(3.2rem, 8.2vw, 9.5rem); }
     .promo__img { width: 100%; margin-top: 0; }
   }
 </style>

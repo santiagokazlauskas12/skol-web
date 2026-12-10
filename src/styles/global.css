@@ -108,7 +108,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .display {
   font-family: var(--f-display);
   text-transform: uppercase;
-  line-height: .86;
+  line-height: .93;
   letter-spacing: -.005em;
 }
 .serif {

@@ -103,7 +103,8 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
   }
   .carta .wrap { position: relative; }
-  .carta .kicker { color: var(--rust); }
+  .carta { --rust-ink: #9a3f12; } /* rust darkened for small text on cream (AA) */
+  .carta .kicker { color: var(--rust-ink); }
   .carta__head { display: grid; gap: 1.8rem; }
   .carta__title { margin-top: 1.2rem; font-size: clamp(3.4rem, 13vw, 10rem); }
   .carta__title .serif { color: var(--rust); font-size: .8em; line-height: 1.1; }
@@ -136,7 +137,7 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
     cursor: pointer;
     transition: background .3s, color .3s;
   }
-  .carta__tab .mono { font-size: .62rem; color: var(--rust); transition: color .3s; }
+  .carta__tab .mono { font-size: .62rem; color: var(--rust-ink); transition: color .3s; }
   .carta__tab:hover { background: rgb(21 16 11 / .08); }
   .carta__tab[aria-selected='true'] { background: var(--ink); color: var(--gold); }
   .carta__tab[aria-selected='true'] .mono { color: var(--cream-2); }
@@ -166,8 +167,8 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
   .carta__tag {
     flex: none;
     padding: .3rem .55rem .25rem;
-    border: 1.5px solid var(--rust);
-    color: var(--rust);
+    border: 1.5px solid var(--rust-ink);
+    color: var(--rust-ink);
     font-size: .6rem;
     rotate: -3deg;
   }

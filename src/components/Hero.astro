@@ -93,10 +93,12 @@ import { waReserva, site } from '../data/site';
     flex-wrap: wrap;
     align-items: center;
     gap: .75rem;
-    color: var(--gold);
+    color: var(--gold-hi);
     font-size: .7rem;
+    position: relative;
+    z-index: 1;
     margin-bottom: 1.25rem;
-    text-shadow: 0 1px 12px rgb(0 0 0 / .9);
+    text-shadow: 0 1px 2px rgb(0 0 0 / .9), 0 1px 14px rgb(0 0 0 / .9);
   }
   .hero__sep { width: 1.8rem; height: 1px; background: currentColor; }
 
@@ -174,17 +176,24 @@ import { waReserva, site } from '../data/site';
   }
   @keyframes drip { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
 
+  @media (max-width: 767px) {
+    /* Small stamp tucked under the header, clear of the menu button and meta line. */
+    .hero__stamp { top: 4.6rem; width: 4.6rem; }
+  }
   @media (min-width: 768px) {
-    .hero__foot { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
     .hero__ctas .btn { flex: none; }
     .hero__in { padding-bottom: 4rem; }
     .hero__scroll { display: flex; }
     .hero__foot { padding-right: 4rem; }
   }
   @media (min-width: 1024px) {
+    .hero__foot { grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+  }
+  @media (min-width: 1024px) {
     .hero__title { padding-left: .02em; }
     .hero__en { padding-left: 1.2em; }
     .hero__big { margin-left: .5em; }
-    .hero__stamp { top: 7rem; }
+    /* Sit beside "Casona" instead of over "Nos vemos". */
+    .hero__stamp { top: auto; bottom: clamp(9rem, 24vh, 15rem); right: calc(var(--pad) + 2rem); }
   }
 </style>
