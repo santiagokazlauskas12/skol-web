@@ -1,11 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
+import { lqip } from '../data/placeholders';
 import Icon from './Icon.astro';
 import heroImg from '../assets/photos/juntada-mesa.jpg';
 import { waReserva, site } from '../data/site';
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero__bg photo" aria-hidden="true">
+  <div class="hero__bg photo" aria-hidden="true" style={lqip('juntada-mesa')}>
     <Picture
       src={heroImg}
       alt=""
@@ -70,7 +71,7 @@ import { waReserva, site } from '../data/site';
     position: absolute;
     inset: 0;
     z-index: -1;
-    animation: heroZoom 2.4s var(--ease-out) both;
+    animation: heroZoom 1.4s var(--ease-out) both;
   }
   .hero__bg :global(img) { object-position: 80% 30%; }
   @media (min-width: 768px) { .hero__bg :global(img) { object-position: 62% 30%; } }
@@ -83,7 +84,7 @@ import { waReserva, site } from '../data/site';
       linear-gradient(180deg, rgb(21 16 11 / .65) 0%, rgb(21 16 11 / .1) 28%, rgb(21 16 11 / .35) 55%, rgb(21 16 11 / .96) 100%),
       linear-gradient(90deg, rgb(21 16 11 / .55), transparent 70%);
   }
-  @keyframes heroZoom { from { scale: 1.12; filter: brightness(.4); } to { scale: 1; filter: none; } }
+  @keyframes heroZoom { from { scale: 1.06; filter: brightness(.75); } to { scale: 1; filter: none; } }
 
   .hero__in {
     padding-top: 7rem;

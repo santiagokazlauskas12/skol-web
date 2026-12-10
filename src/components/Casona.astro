@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { lqip } from '../data/placeholders';
 import patio from '../assets/photos/patio-luces.jpg';
 import patioMesas from '../assets/photos/patio-mesas.jpg';
 import fachada from '../assets/photos/casona-noche.jpg';
@@ -25,7 +26,7 @@ const beats = [
     </h2>
   </div>
 
-  <div class="cas__hero photo parallax">
+  <div class="cas__hero photo parallax" style={lqip('patio-luces')}>
     <Picture src={patio} alt="El patio de Skål de noche, lleno de gente bajo guirnaldas de luces" formats={['avif', 'webp']} widths={[640, 1024, 1600]} sizes="100vw" quality={60} />
     <span class="cas__label mono">El patio · 21:15</span>
   </div>
@@ -55,19 +56,19 @@ const beats = [
   </div>
 
   <div class="cas__strip">
-    <figure class="photo cas__s1">
+    <figure class="photo cas__s1" style={lqip('casona-noche')}>
       <Picture src={fachada} alt="La fachada de la casona con el cartel de Skål iluminado" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 34vw, 80vw" quality={58} loading="lazy" />
       <figcaption class="mono">La fachada</figcaption>
     </figure>
-    <figure class="photo cas__s2">
+    <figure class="photo cas__s2" style={lqip('interior-bar')}>
       <Picture src={interior} alt="El salón de Skål con banderines, luces colgantes y gente en las mesas" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 30vw, 80vw" quality={58} loading="lazy" />
       <figcaption class="mono">El salón</figcaption>
     </figure>
-    <figure class="photo cas__s3">
+    <figure class="photo cas__s3" style={lqip('lampara')}>
       <Picture src={lampara} alt="Un perro sentado a la mesa con sus dueños en Skål" formats={['avif', 'webp']} widths={[400, 640]} sizes="(min-width: 1024px) 20vw, 60vw" quality={58} loading="lazy" />
       <figcaption class="mono">Los habitués</figcaption>
     </figure>
-    <figure class="photo cas__s4">
+    <figure class="photo cas__s4" style={lqip('patio-mesas')}>
       <Picture src={patioMesas} alt="Mesas largas en el patio bajo luces colgantes" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 30vw, 80vw" quality={58} loading="lazy" />
       <figcaption class="mono">Las mesas largas</figcaption>
     </figure>

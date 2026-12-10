@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { lqip } from '../data/placeholders';
 import Icon from './Icon.astro';
 import { promos, waReserva } from '../data/site';
 import tirada from '../assets/photos/tirada.jpg';
@@ -14,7 +15,7 @@ import tirada from '../assets/photos/tirada.jpg';
           <span class="line-mask"><span class="serif">se llena de brindis.</span></span>
         </h2>
       </div>
-      <figure class="promo__img photo parallax">
+      <figure class="promo__img photo parallax" style={lqip('tirada')}>
         <Picture src={tirada} alt="Cerveza rubia tirándose desde la canilla de la barra" formats={['avif', 'webp']} widths={[400, 700]} sizes="(min-width: 1024px) 28vw, 60vw" quality={58} loading="lazy" />
       </figure>
     </div>

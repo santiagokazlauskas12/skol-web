@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { lqip } from '../data/placeholders';
 import Icon from './Icon.astro';
 import { waEvento } from '../data/site';
 import fiesta from '../assets/photos/fiesta.jpg';
@@ -31,12 +32,12 @@ const steps = [
     </div>
 
     <div class="ev__photos">
-      <figure class="photo ev__f1">
+      <figure class="photo ev__f1" style={lqip('fiesta')}>
         <Picture src={fiesta} alt="Grupo de amigos festejando un cumpleaños en Skål" formats={['avif', 'webp']} widths={[480, 860]} sizes="(min-width: 1024px) 34vw, 86vw" quality={58} loading="lazy" />
       </figure>
       <figure class="polaroid ev__f2">
         <span class="tape" aria-hidden="true"></span>
-        <div class="photo">
+        <div class="photo" style={lqip('brindis-flash')}>
           <Picture src={flash} alt="Cumpleañera con su porción de torta con vela en Skål" formats={['avif', 'webp']} widths={[320, 560]} sizes="(min-width: 1024px) 18vw, 46vw" quality={58} loading="lazy" />
         </div>
         <figcaption><span>Cumple de Juli</span><span>’25</span></figcaption>

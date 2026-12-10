@@ -217,7 +217,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .photo {
   position: relative;
   overflow: hidden;
-  background: var(--ink-3);
+  /* Blurred preview (see src/data/placeholders.ts) until the real photo paints */
+  background: var(--lqip, none) center / cover no-repeat, var(--ink-3);
 }
 .photo img {
   width: 100%;

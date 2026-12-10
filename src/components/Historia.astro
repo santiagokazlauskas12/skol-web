@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { lqip } from '../data/placeholders';
 import brindis from '../assets/photos/hero-brindis.jpg';
 import amigos from '../assets/photos/amigos-noche.jpg';
 import jarras from '../assets/photos/jarras.jpg';
@@ -39,12 +40,11 @@ const quotes = [
         escuchan desde la vereda. De las canciones que todos cantan. Acá no sos un número
         ni una mesa más: sos de la casa.
       </p>
-      <p class="hist__sign serif">— Walter y los socios</p>
     </div>
 
     <figure class="polaroid hist__p1">
       <span class="tape" aria-hidden="true"></span>
-      <div class="photo">
+      <div class="photo" style={lqip('hero-brindis')}>
         <Picture src={brindis} alt="Grupo de amigos brindando en una mesa larga de Skål" formats={['avif', 'webp']} widths={[420, 720]} sizes="(min-width: 1024px) 30vw, 70vw" quality={60} />
       </div>
       <figcaption><span>Viernes · 23:40</span><span>Nº 014</span></figcaption>
@@ -52,14 +52,14 @@ const quotes = [
 
     <figure class="polaroid hist__p2">
       <span class="tape" aria-hidden="true"></span>
-      <div class="photo">
-        <Picture src={amigos} alt="Tres amigas en una mesa frente al mural de Skål" formats={['avif', 'webp']} widths={[360, 600]} sizes="(min-width: 1024px) 22vw, 52vw" quality={60} />
+      <div class="photo" style={lqip('amigos-noche')}>
+        <Picture src={amigos} alt="Pareja brindando con cerveza y una picada en Skål" formats={['avif', 'webp']} widths={[360, 600]} sizes="(min-width: 1024px) 22vw, 52vw" quality={60} />
       </div>
       <figcaption><span>La mesa de siempre</span><span>’19</span></figcaption>
     </figure>
 
     <figure class="polaroid hist__p3">
-      <div class="photo">
+      <div class="photo" style={lqip('jarras')}>
         <Picture src={jarras} alt="Dos copas de cerveza rubia chocando en un brindis" formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 1024px) 18vw, 44vw" quality={60} />
       </div>
       <figcaption><span>¡Skål!</span><span>’24</span></figcaption>
@@ -126,7 +126,6 @@ const quotes = [
     font-variation-settings: 'wdth' 90;
     font-weight: 500;
   }
-  .hist__sign { color: var(--gold); font-size: 1.25rem; margin-top: 1.5rem; }
 
   .hist__p1 { grid-column: 1 / 6; rotate: -4deg; }
   .hist__p2 { grid-column: 3 / 7; rotate: 3.5deg; margin-top: -3rem; }
