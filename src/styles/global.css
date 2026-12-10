@@ -267,7 +267,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ---------- Line masks (used by the hero intro) ---------- */
-.line-mask { display: block; overflow: hidden; padding-bottom: .04em; margin-bottom: -.04em; }
+/* Extra top room so ring/accents on capitals (Å, É, Ñ) are not clipped. */
+.line-mask { display: block; overflow: hidden; padding-block: .32em .04em; margin-block: -.32em -.04em; }
 .line-mask > span { display: block; }
 
 /* Scroll-linked parallax where supported */

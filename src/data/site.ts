@@ -114,39 +114,58 @@ export const menu: MenuSection[] = [
   },
 ];
 
-// days: 0 = Sunday … 6 = Saturday.
-export const promos = [
+// Promos confirmed by the bar (Dec 2026). days: 0 = Sunday … 6 = Saturday.
+// `unit` renders small next to `big` (e.g. "$2000" + "off").
+export const promos: {
+  big: string;
+  unit?: string;
+  title: string;
+  detail: string;
+  when: string;
+  days: number[];
+  line: string;
+}[] = [
   {
-    big: '2×1',
-    title: 'Happy hour',
-    detail: 'Pintas seleccionadas de 17:30 a 20:30.',
-    when: 'Todos los días',
-    days: [0, 1, 2, 3, 4, 5, 6],
-    line: 'Las noches en la Casona empiezan así.',
+    big: '$2000',
+    unit: 'off',
+    title: 'Hamburguesas',
+    detail: '$2000 off en todas las hamburguesas.',
+    when: 'Domingo a miércoles',
+    days: [0, 1, 2, 3],
+    line: 'La de siempre, en la mesa de siempre.',
   },
   {
-    big: 'Mar+Mié',
-    title: 'After del laburo',
-    detail: 'Hamburguesa + pinta a precio de after.',
-    when: 'Martes y miércoles',
-    days: [2, 3],
-    line: 'Cortá la semana en la mesa de siempre.',
-  },
-  {
     big: '2×1',
-    title: 'Domingo de fernet',
-    detail: 'Copones 2×1 toda la noche.',
-    when: 'Domingos',
-    days: [0],
+    title: 'Fernet',
+    detail: 'Copones de fernet 2×1.',
+    when: 'Domingo y lunes',
+    days: [0, 1],
     line: 'Domingo de 2×1 en la Casona.',
   },
   {
-    big: 'Jarra',
-    title: 'Mesa de amigos',
-    detail: 'Pizza grande + jarra de cerveza para compartir.',
+    big: '2×1',
+    title: 'Gin',
+    detail: 'Gin tonic 2×1.',
+    when: 'Martes y miércoles',
+    days: [2, 3],
+    line: 'Cortá la semana con un brindis.',
+  },
+  {
+    big: '2×1',
+    title: 'Jueves de chicas',
+    detail: '2×1 en fernet y gin.',
     when: 'Jueves',
     days: [4],
-    line: 'La mesa ya está lista.',
+    line: 'Las chicas se juntan en la Casona.',
+  },
+  {
+    big: '$3000',
+    unit: 'off',
+    title: 'Pizza metro y pico',
+    detail: '$3000 off en pizza metro y pico. Copetes con $2000 off y copetones con $4000 off.',
+    when: 'Viernes y sábado',
+    days: [5, 6],
+    line: 'El finde se festeja en la Casona.',
   },
 ];
 

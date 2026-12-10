@@ -20,10 +20,10 @@ const steps = [
       <h2 id="ev-title" class="display ev__title">
         <span class="line-mask"><span>¿Cumple?</span></span>
         <span class="line-mask"><span class="serif">Lo festejamos</span></span>
-        <span class="line-mask"><span>en la Casona.</span></span>
+        <span class="line-mask"><span>en Skål.</span></span>
       </h2>
       <p class="ev__lead">
-        El bar donde la gente vive sus momentos importantes. Cumpleaños, despedidas,
+        La casona donde la gente vive sus momentos importantes. Cumpleaños, despedidas,
         el after de la oficina o ese reencuentro que venían postergando: siempre hay un motivo para brindar.
       </p>
       <ul class="ev__occ" aria-label="Ocasiones">
@@ -77,6 +77,8 @@ const steps = [
   .ev .kicker { color: var(--cream); }
   .ev__grid { display: grid; gap: 3rem; }
   .ev__title { margin-top: 1.2rem; font-size: clamp(3.3rem, 13vw, 9.5rem); }
+  /* room for the descender of “festejamos” above the ring of Å */
+  .ev__title .line-mask:last-child { margin-top: .14em; }
   .ev__title .serif { color: var(--ink); font-size: .74em; line-height: 1.1; }
   .ev__lead { margin-top: 1.6rem; max-width: 34rem; font-size: clamp(1.05rem, 1rem + .4vw, 1.3rem); }
   .ev__occ { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }

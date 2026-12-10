@@ -23,7 +23,7 @@ import tirada from '../assets/photos/tirada.jpg';
     <ul class="promo__list">
       {promos.map((p, i) => (
         <li class="promo__row" data-days={p.days.join(',')}>
-          <span class="promo__big display">{p.big}</span>
+          <span class="promo__big display">{p.big}{p.unit && <small>{p.unit}</small>}</span>
           <div class="promo__txt">
             <h3 class="display">{p.title}</h3>
             <p>{p.detail}</p>
@@ -93,6 +93,7 @@ import tirada from '../assets/photos/tirada.jpg';
     line-height: .82;
     transition: color .3s, translate .5s var(--ease-out);
   }
+  .promo__big small { font-size: .38em; margin-left: .12em; letter-spacing: .02em; }
   .promo__row:hover .promo__big { color: var(--gold-hi); translate: .4rem 0; }
   .promo__txt h3 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1; }
   .promo__txt p { margin: .35rem 0 0; color: var(--cream-2); }
