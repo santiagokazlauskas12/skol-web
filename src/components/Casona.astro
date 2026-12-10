@@ -56,21 +56,33 @@ const beats = [
   </div>
 
   <div class="cas__strip">
-    <figure class="photo cas__s1" style={lqip('casona-noche')}>
-      <Picture src={fachada} alt="La fachada de la casona con el cartel de Skål iluminado" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 34vw, 80vw" quality={58} loading="lazy" />
-      <figcaption class="mono">La fachada</figcaption>
+    <figure class="polaroid cas__s1">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo" style={lqip('casona-noche')}>
+        <Picture src={fachada} alt="La fachada de la casona con el cartel de Skål iluminado" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 34vw, 72vw" quality={58} loading="lazy" />
+      </div>
+      <figcaption><span>La fachada</span><span>Italia 460</span></figcaption>
     </figure>
-    <figure class="photo cas__s2" style={lqip('interior-bar')}>
-      <Picture src={interior} alt="El salón de Skål con banderines, luces colgantes y gente en las mesas" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 30vw, 80vw" quality={58} loading="lazy" />
-      <figcaption class="mono">El salón</figcaption>
+    <figure class="polaroid cas__s2">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo" style={lqip('interior-bar')}>
+        <Picture src={interior} alt="El salón de Skål con banderines, luces colgantes y gente en las mesas" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 30vw, 72vw" quality={58} loading="lazy" />
+      </div>
+      <figcaption><span>El salón</span><span>Nº 02</span></figcaption>
     </figure>
-    <figure class="photo cas__s3" style={lqip('lampara')}>
-      <Picture src={lampara} alt="Un perro sentado a la mesa con sus dueños en Skål" formats={['avif', 'webp']} widths={[400, 640]} sizes="(min-width: 1024px) 20vw, 60vw" quality={58} loading="lazy" />
-      <figcaption class="mono">Los habitués</figcaption>
+    <figure class="polaroid cas__s3">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo" style={lqip('lampara')}>
+        <Picture src={lampara} alt="Un perro sentado a la mesa con sus dueños en Skål" formats={['avif', 'webp']} widths={[400, 640]} sizes="(min-width: 1024px) 20vw, 72vw" quality={58} loading="lazy" />
+      </div>
+      <figcaption><span>Los habitués</span><span>Nº 03</span></figcaption>
     </figure>
-    <figure class="photo cas__s4" style={lqip('patio-mesas')}>
-      <Picture src={patioMesas} alt="Mesas largas en el patio bajo luces colgantes" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 30vw, 80vw" quality={58} loading="lazy" />
-      <figcaption class="mono">Las mesas largas</figcaption>
+    <figure class="polaroid cas__s4">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="photo" style={lqip('patio-mesas')}>
+        <Picture src={patioMesas} alt="Mesas largas en el patio bajo luces colgantes" formats={['avif', 'webp']} widths={[480, 800]} sizes="(min-width: 1024px) 30vw, 72vw" quality={58} loading="lazy" />
+      </div>
+      <figcaption><span>Las mesas largas</span><span>Nº 04</span></figcaption>
     </figure>
   </div>
 </section>
@@ -108,6 +120,14 @@ const beats = [
     margin-top: clamp(2.5rem, 6vw, 5rem);
     height: clamp(22rem, 75vw, 52rem);
     margin-inline: clamp(0rem, 3vw, 3rem);
+  }
+  @media (min-width: 768px) {
+    /* 20% smaller than full bleed from tablet up */
+    .cas__hero {
+      width: 80%;
+      height: calc(clamp(22rem, 75vw, 52rem) * .8);
+      margin-inline: auto;
+    }
   }
   .cas__label {
     position: absolute;
@@ -155,28 +175,27 @@ const beats = [
 
   .cas__strip {
     display: flex;
-    gap: 1rem;
+    gap: 1.4rem;
     margin-top: clamp(3rem, 7vw, 6rem);
-    padding-inline: var(--pad);
+    padding: 2rem var(--pad) 2.5rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
   .cas__strip::-webkit-scrollbar { display: none; }
   .cas__strip figure {
-    flex: 0 0 78%;
+    flex: 0 0 72%;
     margin: 0;
-    aspect-ratio: 4 / 5;
     scroll-snap-align: center;
+    transition: rotate .6s var(--ease-out), scale .6s var(--ease-out);
   }
-  .cas__strip figcaption {
-    position: absolute;
-    left: .8rem;
-    bottom: .8rem;
-    z-index: 2;
-    color: var(--cream);
-    font-size: .66rem;
-  }
+  .cas__strip .photo { aspect-ratio: 4 / 5; }
+  .cas__s1 { rotate: -3deg; }
+  .cas__s2 { rotate: 2.5deg; }
+  .cas__s3 { rotate: -2deg; }
+  .cas__s4 { rotate: 3deg; }
+  .cas__strip figure:hover { rotate: 0deg; scale: 1.03; z-index: 5; }
+  @media (min-width: 768px) and (max-width: 1023px) { .cas__strip figure { flex-basis: 42%; } }
 
   @media (min-width: 1024px) {
     .cas__body { grid-template-columns: 5fr 6fr; gap: 6rem; align-items: start; }
@@ -190,8 +209,12 @@ const beats = [
       margin-inline: auto;
     }
     .cas__strip figure { flex: none; }
-    .cas__s2 { margin-top: 5rem; aspect-ratio: 3 / 4; }
-    .cas__s3 { margin-top: 1.5rem; aspect-ratio: 2 / 3; }
-    .cas__s4 { margin-top: 8rem; aspect-ratio: 1; }
+    .cas__s2 { margin-top: 5rem; }
+    .cas__s3 { margin-top: 1.5rem; }
+    .cas__s4 { margin-top: 8rem; }
+    .cas__s1 .photo { aspect-ratio: 4 / 5; }
+    .cas__s2 .photo { aspect-ratio: 3 / 4; }
+    .cas__s3 .photo { aspect-ratio: 2 / 3; }
+    .cas__s4 .photo { aspect-ratio: 1; }
   }
 </style>
